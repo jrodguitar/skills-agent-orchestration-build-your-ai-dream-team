@@ -1,0 +1,32 @@
+{
+  "projects": [
+    {
+      "name": "Atlas Onboarding",
+      "owner": "Maya Chen",
+      "status": "Active",
+      "recentActivity": "The team completed the new welcome flow review.",
+      "priority": "High"
+    },
+    {
+      "name": "Beacon Analytics",
+      "owner": "Jordan Lee",
+      "status": "At Risk",
+      "recentActivity": "Data migration testing uncovered two issues to resolve.",
+      "priority": "High"
+    },
+    {
+      "name": "Cedar Design System",
+      "owner": "Sam Rivera",
+      "status": "Active",
+      "recentActivity": "The component library update is ready for contributor feedback.",
+      "priority": "Medium"
+    },
+    {
+      "name": "Drift Mobile",
+      "owner": "Alex Morgan",
+      "status": "Blocked",
+      "recentActivity": "The team is waiting for the platform access approval.",
+      "priority": "Low"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Project Pulse</h1>
+        <p>A quick look at project progress, ownership, and priorities.</p>
+      </header>
+      <h2 id="dashboard-heading">Projects</h2>
+      <p id="dashboard-message" class="loading" role="status" aria-live="polite">Loading projects…</p>
+      <section id="project-list" class="dashboard" aria-labelledby="dashboard-heading"></section>
+    </main>
+    <script>
+      const message = document.getElementById("dashboard-message");
+      const projectList = document.getElementById("project-list");
+
+      function addField(details, label, value, className, dataAttribute) {
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const description = document.createElement("dd");
+        if (className) description.className = className;
+        if (dataAttribute) description.dataset[dataAttribute[0]] = dataAttribute[1];
+        description.textContent = value;
+        details.append(term, description);
+      }
+
+      function renderProject(project) {
+        const card = document.createElement("article");
+        card.className = "project-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = project.name;
+        card.append(heading);
+
+        const details = document.createElement("dl");
+        addField(details, "Owner", project.owner, "owner");
+        addField(details, "Status", project.status, "status", ["status", project.status.toLowerCase()]);
+        addField(details, "Recent activity", project.recentActivity, "recent-activity");
+        addField(details, "Priority", project.priority, "priority", ["priority", project.priority.toLowerCase()]);
+        card.append(details);
+        return card;
+      }
+
+      async function loadProjects() {
+        try {
+          const response = await fetch("project-data.json");
+          if (!response.ok) {
+            throw new Error(`Project data request failed (${response.status}).`);
+          }
+
+          const data = await response.json();
+          if (!data || !Array.isArray(data.projects)) {
+            throw new Error("Project data must contain a projects array.");
+          }
+
+          if (data.projects.length === 0) {
+            message.textContent = "No projects are available yet.";
+            message.className = "empty";
+            return;
+          }
+
+          const cards = data.projects.map((project) => {
+            if (!project || typeof project !== "object") {
+              throw new Error("A project record is invalid.");
+            }
+            return renderProject({
+              name: String(project.name || "Untitled project"),
+              owner: String(project.owner || "Not provided"),
+              status: String(project.status || "Not provided"),
+              recentActivity: String(project.recentActivity || "No recent activity provided."),
+              priority: String(project.priority || "Not provided"),
+            });
+          });
+          projectList.replaceChildren(...cards);
+          message.hidden = true;
+        } catch (error) {
+          message.textContent = `Unable to load projects. ${error.message} Please check project-data.json and reload.`;
+          message.className = "error";
+        }
+      }
+
+      loadProjects();
+    </script>
+  </body>
+</html>
