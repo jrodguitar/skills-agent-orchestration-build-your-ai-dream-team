@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - main
+      - initial
     paths:
       - docs/project-pulse-plan.md
 
